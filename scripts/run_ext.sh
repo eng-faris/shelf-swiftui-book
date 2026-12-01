@@ -43,6 +43,11 @@ apply_upto() {   # reset the scratch copy, then apply every step up to $1
     grep -E "error:|BUILD (SUCCEEDED|FAILED)" "$ROOT/logs/ext_build_$n.txt" | head -10
     APP="$ROOT/build_ext/Build/Products/Debug-iphonesimulator/Shelf.app"
     BID=$(plutil -extract CFBundleIdentifier raw "$APP/Info.plist")
+    # A system permission alert stays on the screen after the app is uninstalled, and it would cover the next screenshots.
+    # Restarting the simulator removes it. Only the steps that show such an alert need this.
+    if grep -q "demoReminderEnable" "$d/shots.txt"; then
+      xcrun simctl shutdown "$ID" >/dev/null 2>&1; xcrun simctl boot "$ID" >/dev/null 2>&1; sleep 15
+    fi
     while IFS='|' read -r name args; do
       [ -z "$name" ] && continue
       xcrun simctl terminate "$ID" "$BID" >/dev/null 2>&1
