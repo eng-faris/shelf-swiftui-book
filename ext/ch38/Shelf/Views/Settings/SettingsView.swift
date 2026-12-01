@@ -11,7 +11,7 @@ struct SettingsView: View {
     @AppStorage("reminderOn") private var reminderOn = false
     @AppStorage("reminderMinutes") private var reminderMinutes = Reminder.defaultMinutes
     @State private var reminderDenied = false
-    private let reminders = ReminderController(center: SystemReminderCenter())
+    private let reminders = ReminderController(center: ReminderCenters.fromLaunchArguments())
     @State private var isImporting = false
     @State private var message: String?
 
@@ -73,6 +73,10 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Settings")
+            .task {
+                // For screenshots: "-demoReminderEnable 1" turns the reminder on at launch, which shows the system permission alert.
+                if UserDefaults.standard.bool(forKey: "demoReminderEnable") { reminderOn = true }
+            }
             .onChange(of: reminderOn) { _, isOn in
                 Task { await applyReminder(isOn) }
             }

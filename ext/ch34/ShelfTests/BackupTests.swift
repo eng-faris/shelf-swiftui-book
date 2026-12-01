@@ -3,7 +3,7 @@ import SwiftData
 import Foundation
 @testable import Shelf
 
-/// Chapter 34: exporting the shelf to JSON and importing it again.
+/// Step 34: exporting the shelf to JSON and importing it again.
 @MainActor
 struct BackupTests {
     private func makeContainer() throws -> ModelContainer {

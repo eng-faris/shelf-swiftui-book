@@ -2,7 +2,7 @@ import Testing
 import Foundation
 @testable import Shelf
 
-/// Chapter 35: the Arabic and English texts that the String Catalog puts into the app.
+/// Step 35: the Arabic and English texts that the String Catalog puts into the app.
 /// The tests read the app's own language folders, so they do not depend on the simulator's language.
 @MainActor
 struct LocalizationTests {

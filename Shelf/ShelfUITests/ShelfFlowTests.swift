@@ -28,7 +28,7 @@ final class ShelfFlowTests: XCTestCase {
         field.typeText(text)
     }
 
-    /// Chapter 7: Save stays disabled until the title has text.
+    /// Step 7: Save stays disabled until the title has text.
     @MainActor
     func testSaveIsDisabledUntilATitleIsTyped() {
         let app = launch()
@@ -43,7 +43,7 @@ final class ShelfFlowTests: XCTestCase {
         XCTAssertTrue(save.isEnabled, "Save must be enabled once a title is typed")
     }
 
-    /// Chapters 8 and 11: a saved book appears in the list.
+    /// Step 8 and 11: a saved book appears in the list.
     @MainActor
     func testAddingABookShowsItInTheList() {
         let app = launch()
@@ -59,7 +59,7 @@ final class ShelfFlowTests: XCTestCase {
         XCTAssertTrue(newRow.waitForExistence(timeout: 5), "The new book should appear in the list")
     }
 
-    /// Chapter 5 and 10: the stepper on the detail page changes the pages read.
+    /// Step 5 and 10: the stepper on the detail page changes the pages read.
     @MainActor
     func testStepperOnTheDetailPageChangesPagesRead() {
         let app = launch()
@@ -70,7 +70,7 @@ final class ShelfFlowTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Pages read: 10"].waitForExistence(timeout: 5))
     }
 
-    /// Chapter 11: the Stats tab opens and shows the total of pages read by the sample books (0 + 45 + 210 + 120).
+    /// Step 11: the Stats tab opens and shows the total of pages read by the sample books (0 + 45 + 210 + 120).
     @MainActor
     func testStatsTabShowsTotalPagesRead() {
         let app = launch()

@@ -72,3 +72,25 @@ struct ReminderController {
         await center.cancel()
     }
 }
+
+/// A stand-in that answers at once, without the system's permission alert.
+/// The app uses it only when it is launched with "-fakeReminder grant" or "-fakeReminder deny", so that a UI test can check
+/// how the screen reacts to each answer. It never schedules anything.
+struct LaunchReminderCenter: ReminderCenter {
+    let granted: Bool
+
+    func requestAuthorization() async throws -> Bool { granted }
+    func schedule(hour: Int, minute: Int) async throws {}
+    func cancel() async {}
+}
+
+enum ReminderCenters {
+    /// The real center, unless a launch argument asks for the stand-in.
+    static func fromLaunchArguments() -> any ReminderCenter {
+        switch UserDefaults.standard.string(forKey: "fakeReminder") {
+        case "grant": LaunchReminderCenter(granted: true)
+        case "deny": LaunchReminderCenter(granted: false)
+        default: SystemReminderCenter()
+        }
+    }
+}

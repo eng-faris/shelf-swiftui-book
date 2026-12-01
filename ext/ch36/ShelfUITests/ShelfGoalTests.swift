@@ -1,6 +1,6 @@
 import XCTest
 
-/// Chapter 36: the daily goal stepper in Settings raises its own label by 10.
+/// Step 36: the daily goal stepper in Settings raises its own label by 10.
 final class ShelfGoalTests: XCTestCase {
     override func setUp() { continueAfterFailure = false }
 

@@ -2,7 +2,7 @@ import Testing
 import SwiftData
 import Foundation
 
-// Chapter 31: a lightweight migration, tried on a small stand-alone model (not on Shelf's own Book).
+// Step 31: a lightweight migration, tried on a small stand-alone model (not on Shelf's own Book).
 // Each version of the schema is an enum that lists its models. The two "Note" classes have the same name on purpose:
 // they are two versions of the same entity.
 

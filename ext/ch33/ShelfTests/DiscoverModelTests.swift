@@ -2,7 +2,7 @@ import Testing
 import Foundation
 @testable import Shelf
 
-/// Chapter 33: the loading logic, tested with services that answer exactly what the test says.
+/// Step 33: the loading logic, tested with services that answer exactly what the test says.
 @MainActor
 struct DiscoverModelTests {
     private let dto = BookDTO(title: "T", author: "A", pageCount: 100)

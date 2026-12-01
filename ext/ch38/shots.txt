@@ -1,1 +1,2 @@
 ch38_settings_reminder|-demoTab settings -reminderOn YES -reminderMinutes 1230
+ch38_permission_alert|-demoTab settings -demoReminderEnable 1

@@ -1,33 +1,47 @@
 import XCTest
 
-/// Chapter 38: turning the reminder on shows the system permission alert. We allow it and check that the switch stays on.
+/// Step 38: how the Settings screen reacts when the system grants or refuses the notification permission.
+/// The tests launch the app with a stand-in for the system ("-fakeReminder grant" or "deny"), because a test cannot
+/// rely on the system's own permission alert. That alert is shown in the chapter's screenshot, and we did not tap it.
 final class ShelfReminderTests: XCTestCase {
     override func setUp() { continueAfterFailure = false }
 
+    /// The real switch sits at the right end of the row, so we tap there instead of in the middle of the label.
     @MainActor
-    func testTheReminderStaysOnAfterPermissionIsAllowed() {
+    private func openSettingsAndTapTheReminderSwitch(answer: String) -> (app: XCUIApplication, toggle: XCUIElement) {
         let app = XCUIApplication()
-        app.launchArguments = ["-uiTesting", "1"]
+        app.launchArguments = ["-uiTesting", "1", "-fakeReminder", answer]
         app.launch()
-
         app.tabBars.buttons["Settings"].tap()
         let toggle = app.switches["Daily reminder"]
         XCTAssertTrue(toggle.waitForExistence(timeout: 10))
-        // A reminder left on by an earlier run would make the tap below turn it off, so we only tap when it is off.
-        if (toggle.value as? String) == "1" { toggle.tap() }
-        toggle.tap()
+        let switchPosition = CGVector(dx: 0.9, dy: 0.5)
+        // The setting is stored on the device, so an earlier test may have left the reminder on. We turn it off first.
+        // (We must not pass "-reminderOn" as a launch argument: an argument would override the stored value for every read.)
+        if (toggle.value as? String) == "1" {
+            toggle.coordinate(withNormalizedOffset: switchPosition).tap()
+            Thread.sleep(forTimeInterval: 1.5)
+        }
+        toggle.coordinate(withNormalizedOffset: switchPosition).tap()
+        return (app, toggle)
+    }
 
-        // The permission alert belongs to the system, not to our app. It is shown by SpringBoard, the home screen process.
-        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        let allow = springboard.alerts.buttons["Allow"]
-        // If the permission was already given by an earlier run, no alert appears and we go on.
-        if allow.waitForExistence(timeout: 10) { allow.tap() }
-
-        // The time row only exists while the reminder is on. Any element with the label "Time" counts.
+    @MainActor
+    func testTheReminderStaysOnWhenPermissionIsGranted() {
+        let (app, toggle) = openSettingsAndTapTheReminderSwitch(answer: "grant")
+        // The row with the time picker only exists while the reminder is on.
         let timeRow = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Time'")).firstMatch
         XCTAssertTrue(timeRow.waitForExistence(timeout: 10), app.debugDescription)
         // If permission had been refused, the app would switch the reminder off again a moment later.
-        Thread.sleep(forTimeInterval: 3)
+        Thread.sleep(forTimeInterval: 2)
         XCTAssertEqual(toggle.value as? String, "1")
+    }
+
+    @MainActor
+    func testTheReminderSwitchesBackOffWhenPermissionIsRefused() {
+        let (app, toggle) = openSettingsAndTapTheReminderSwitch(answer: "deny")
+        let warning = app.staticTexts["Notifications are turned off for Shelf. Turn them on in the Settings app."]
+        XCTAssertTrue(warning.waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertEqual(toggle.value as? String, "0")
     }
 }

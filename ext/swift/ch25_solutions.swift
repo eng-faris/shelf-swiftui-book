@@ -1,4 +1,4 @@
-// Solutions to the exercises of Chapter 25. Run with: swift ch25_solutions.swift
+// Solutions to the exercises of Step 25. Run with: swift ch25_solutions.swift
 import Foundation
 
 func fetchPages(for title: String, delay: Int) async -> Int {

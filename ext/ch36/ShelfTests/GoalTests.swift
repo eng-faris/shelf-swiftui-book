@@ -1,7 +1,7 @@
 import Testing
 @testable import Shelf
 
-/// Chapter 36: counting the days that reached the daily goal.
+/// Step 36: counting the days that reached the daily goal.
 struct GoalTests {
     // The pages per day of the sample data: 20 Nov 100, 21 Nov 110, 22 Nov 40, 24 Nov 95, 27 Nov 30.
     private let sample = [100, 110, 40, 95, 30]

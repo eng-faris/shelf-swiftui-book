@@ -1,6 +1,6 @@
 import XCTest
 
-/// Chapter 28: swipe actions on list rows. A screenshot cannot show a swipe, so we test it.
+/// Step 28: swipe actions on list rows. A screenshot cannot show a swipe, so we test it.
 final class ShelfSwipeTests: XCTestCase {
     override func setUp() { continueAfterFailure = false }
 

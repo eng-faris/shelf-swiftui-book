@@ -3,7 +3,7 @@ import SwiftData
 import Foundation
 @testable import Shelf
 
-/// Chapter 30: the relationship between a book and its reading sessions.
+/// Step 30: the relationship between a book and its reading sessions.
 @MainActor
 struct RelationshipTests {
     // The container must stay alive as long as its context is used.

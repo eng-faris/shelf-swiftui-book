@@ -1,4 +1,4 @@
-// Solutions to the exercises of Chapter 24. Run with: swift ch24_solutions.swift
+// Solutions to the exercises of Step 24. Run with: swift ch24_solutions.swift
 import Foundation
 
 protocol Describable {

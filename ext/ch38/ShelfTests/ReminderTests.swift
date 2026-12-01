@@ -1,7 +1,7 @@
 import Testing
 @testable import Shelf
 
-/// Chapter 38: the reminder logic, tested with a fake notification center (no permission alert, no real notification).
+/// Step 38: the reminder logic, tested with a fake notification center (no permission alert, no real notification).
 final class FakeReminderCenter: ReminderCenter {
     var granted = true
     var failure: Error?

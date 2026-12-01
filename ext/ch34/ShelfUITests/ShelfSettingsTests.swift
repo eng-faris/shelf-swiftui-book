@@ -1,6 +1,6 @@
 import XCTest
 
-/// Chapter 34: the Settings tab offers export and import. The share sheet and the file picker belong to the system,
+/// Step 34: the Settings tab offers export and import. The share sheet and the file picker belong to the system,
 /// so this test only checks that both controls are there. The logic behind them is covered by unit tests.
 final class ShelfSettingsTests: XCTestCase {
     override func setUp() { continueAfterFailure = false }

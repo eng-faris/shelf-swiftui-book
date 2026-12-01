@@ -1,6 +1,6 @@
 import XCTest
 
-/// Chapter 33: the Discover sheet shows an error, and "Try again" loads the books.
+/// Step 33: the Discover sheet shows an error, and "Try again" loads the books.
 final class ShelfDiscoverTests: XCTestCase {
     override func setUp() { continueAfterFailure = false }
 
