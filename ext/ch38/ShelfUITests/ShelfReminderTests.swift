@@ -2,7 +2,7 @@ import XCTest
 
 /// Step 38: how the Settings screen reacts when the system grants or refuses the notification permission.
 /// The tests launch the app with a stand-in for the system ("-fakeReminder grant" or "deny"), because a test cannot
-/// rely on the system's own permission alert. That alert is shown in the chapter's screenshot, and we did not tap it.
+/// rely on the system's own permission alert. That alert is shown in the chapter's screenshot.
 final class ShelfReminderTests: XCTestCase {
     override func setUp() { continueAfterFailure = false }
 

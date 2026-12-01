@@ -22,6 +22,11 @@ apply_upto() {   # reset the scratch copy, then apply every step up to $1
     [ -d "$d/Shelf" ] && rsync -a "$d/Shelf/" "$SCR/Shelf/"
     [ -d "$d/ShelfTests" ] && rsync -a "$d/ShelfTests/" "$SCR/ShelfTests/"
     [ -d "$d/ShelfUITests" ] && rsync -a "$d/ShelfUITests/" "$SCR/ShelfUITests/"
+    # Steps that add a target (Chapter 39) also bring folders of their own, and a script that edits the project file.
+    for extra in Shared ShelfWidget Config; do
+      [ -d "$d/$extra" ] && rsync -a "$d/$extra/" "$SCR/$extra/"
+    done
+    [ -f "$d/patch_project.py" ] && python3 "$d/patch_project.py" "$SCR/Shelf.xcodeproj/project.xcproj"
   done
 }
 

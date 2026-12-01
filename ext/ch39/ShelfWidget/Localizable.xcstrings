@@ -1,0 +1,66 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Reading now": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أقرأ الآن"
+          }
+        }
+      }
+    },
+    "No book in progress": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد كتاب قيد القراءة"
+          }
+        }
+      }
+    },
+    "Open Shelf to start one.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح Shelf لتبدأ كتابًا."
+          }
+        }
+      }
+    },
+    "Pages read": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصفحات المقروءة"
+          }
+        }
+      }
+    },
+    "Reading progress": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تقدّم القراءة"
+          }
+        }
+      }
+    },
+    "Shows the books you are reading.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعرض الكتب التي تقرؤها."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
