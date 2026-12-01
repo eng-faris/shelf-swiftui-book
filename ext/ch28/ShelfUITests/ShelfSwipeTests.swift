@@ -25,8 +25,11 @@ final class ShelfSwipeTests: XCTestCase {
         let button = app.buttons[name]
         for attempt in 1...3 {
             let target = row(title, in: app)
+            // A slow Mac can still be settling the list. Swiping before the row can be hit is what made this test flaky.
+            _ = XCTWaiter().wait(for: [XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "isHittable == true"), object: target)], timeout: 10)
             if leftToRight { target.swipeRight() } else { target.swipeLeft() }
-            if button.waitForExistence(timeout: 4) { return button }
+            if button.waitForExistence(timeout: 8) { return button }
             print("ATTEMPT \(attempt): '\(name)' not found")
         }
         print("HIERARCHY:\n" + app.debugDescription)
