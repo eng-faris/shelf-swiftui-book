@@ -1,0 +1,5 @@
+ch36_settings|-demoTab settings
+ch36_stats_goal|-demoTab stats -demoScroll bottom
+ch36_library_dark|-appearance dark
+ch36_stats_dark|-appearance dark -demoTab stats -demoScroll bottom
+ch36_settings_dark_ar|-appearance dark -AppleLanguages (ar) -AppleLocale ar_SA -demoTab settings

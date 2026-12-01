@@ -1,0 +1,3 @@
+ch33_discover_loading|-demoRoute discover -demoSlow 1
+ch33_discover_error|-demoRoute discover -demoFail 1
+ch33_discover_loaded|-demoRoute discover

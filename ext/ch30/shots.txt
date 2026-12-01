@@ -1,0 +1,3 @@
+ch30_detail_log|-demoRoute detail
+ch30_stats_days|-demoTab stats
+ch30_stats_days_scrolled|-demoTab stats -demoScroll bottom

@@ -1,0 +1,2 @@
+ch37_log_failure|-demoRoute discover -demoFail 1
+ch37_log_success|-demoRoute discover

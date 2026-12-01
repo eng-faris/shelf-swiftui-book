@@ -1,0 +1,5 @@
+ch35_library_ar|-AppleLanguages (ar) -AppleLocale ar_SA
+ch35_detail_ar|-AppleLanguages (ar) -AppleLocale ar_SA -demoRoute detail
+ch35_stats_ar|-AppleLanguages (ar) -AppleLocale ar_SA -demoTab stats -demoScroll bottom
+ch35_discover_error_ar|-AppleLanguages (ar) -AppleLocale ar_SA -demoRoute discover -demoFail 1
+ch35_settings_ar|-AppleLanguages (ar) -AppleLocale ar_SA -demoTab settings

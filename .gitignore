@@ -3,3 +3,12 @@ build/
 xcuserdata/
 logs/
 *.xcarchive
+manuscript/assembled/
+build18/
+build_ext/
+scratch/
+_to_delete/
+package/*.pdf
+package/*.epub
+package/_trash/
+package/.~lock*
