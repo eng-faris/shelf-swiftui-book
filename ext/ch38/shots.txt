@@ -1,0 +1,1 @@
+ch38_settings_reminder|-demoTab settings -reminderOn YES -reminderMinutes 1230

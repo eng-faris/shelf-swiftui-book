@@ -15,7 +15,6 @@ The book builds one small app, **Shelf**, a personal reading tracker, from the f
 | `manuscript/figures/`, `screenshots/` | Screenshots from the iOS Simulator. |
 | `scripts/` | The scripts used to build, run, and photograph each step, and to assemble the book. |
 | `package/Shelf_SwiftUI_book.docx` | The book as a Word file. |
-| `outline_stage4.md`, `references_stage3.md`, `verification_stage6.md`, `proposal_stage7.md`, `kdp_package_stage8.md` | Planning notes, sources, and publishing notes. |
 
 ## What it was run with
 

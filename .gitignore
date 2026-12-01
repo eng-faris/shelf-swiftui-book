@@ -12,3 +12,4 @@ package/*.pdf
 package/*.epub
 package/_trash/
 package/.~lock*
+_private/
